@@ -6,7 +6,7 @@ export default defineConfig({
   modules: {
     "auth-jwt": {
       source: { type: "local", path: "node_modules/@antelopejs/auth-jwt" },
-      config: { secret: "test-secret-key-for-jwt" },
+      config: { secret: "test-secret-key-for-jwt-0123456789-abcdefghijklmnop" },
     },
     api: {
       source: {
