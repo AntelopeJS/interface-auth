@@ -1,5 +1,75 @@
 # Changelog
 
+## v0.3.0
+
+[compare changes](https://github.com/AntelopeJS/interface-auth/compare/v0.2.2...v0.3.0)
+
+### 📦 Build
+
+- Roll out the trunk CI with tooling-configs 0.8.9 ([#73](https://github.com/AntelopeJS/interface-auth/pull/73))
+- **deps:** Update the AntelopeJS module locks ([#77](https://github.com/AntelopeJS/interface-auth/pull/77))
+- **deps:** Adopt tooling-configs 0.10.7 and pnpm 10.34.9 with a 24h release age ([#82](https://github.com/AntelopeJS/interface-auth/pull/82))
+- **deps:** Update the AntelopeJS module locks ([#85](https://github.com/AntelopeJS/interface-auth/pull/85))
+- **ci:** Sync with tooling-configs 0.10.12 ([#88](https://github.com/AntelopeJS/interface-auth/pull/88))
+- **deps:** Update the AntelopeJS module locks ([#91](https://github.com/AntelopeJS/interface-auth/pull/91))
+- **deps:** Move to tooling-configs 0.10.14 ([#92](https://github.com/AntelopeJS/interface-auth/pull/92))
+- **deps:** Move to tooling-configs 0.10.15 ([#93](https://github.com/AntelopeJS/interface-auth/pull/93))
+- **deps:** Update the AntelopeJS module locks ([#96](https://github.com/AntelopeJS/interface-auth/pull/96))
+- **deps:** Update the AntelopeJS module locks ([#99](https://github.com/AntelopeJS/interface-auth/pull/99))
+- **deps:** Update oxfmt and oxlint ([#100](https://github.com/AntelopeJS/interface-auth/pull/100))
+- **deps:** Update the AntelopeJS module locks ([#105](https://github.com/AntelopeJS/interface-auth/pull/105))
+- **deps:** Update the AntelopeJS module locks ([#107](https://github.com/AntelopeJS/interface-auth/pull/107))
+- **deps:** Update the AntelopeJS module locks ([#109](https://github.com/AntelopeJS/interface-auth/pull/109))
+- **deps:** Update the AntelopeJS module locks ([#110](https://github.com/AntelopeJS/interface-auth/pull/110))
+- **deps:** Update the AntelopeJS module locks ([#111](https://github.com/AntelopeJS/interface-auth/pull/111))
+- **deps:** Update the AntelopeJS module locks ([#112](https://github.com/AntelopeJS/interface-auth/pull/112))
+- **deps:** Update the AntelopeJS module locks ([#115](https://github.com/AntelopeJS/interface-auth/pull/115))
+- **deps:** Update the AntelopeJS module locks ([#118](https://github.com/AntelopeJS/interface-auth/pull/118))
+- **deps:** Update the AntelopeJS module locks ([#119](https://github.com/AntelopeJS/interface-auth/pull/119))
+- **deps:** Update the AntelopeJS module locks ([#120](https://github.com/AntelopeJS/interface-auth/pull/120))
+- **deps:** Update the AntelopeJS module locks ([#123](https://github.com/AntelopeJS/interface-auth/pull/123))
+- **deps:** Update the AntelopeJS module locks ([#124](https://github.com/AntelopeJS/interface-auth/pull/124))
+
+### 🏡 Chore
+
+- Promote next to main ([#72](https://github.com/AntelopeJS/interface-auth/pull/72))
+- **deps:** Update dependency @antelopejs/auth-jwt to v1.1.3 ([#81](https://github.com/AntelopeJS/interface-auth/pull/81))
+- **deps:** Update dependency @antelopejs/api to v1.7.9 ([#80](https://github.com/AntelopeJS/interface-auth/pull/80))
+- **deps:** Update dependency rimraf to v6.1.4 ([#84](https://github.com/AntelopeJS/interface-auth/pull/84))
+- **deps:** Update dependency oxlint-tsgolint to v7.0.2008 ([#83](https://github.com/AntelopeJS/interface-auth/pull/83))
+- **deps:** Update antelopejs packages ([#86](https://github.com/AntelopeJS/interface-auth/pull/86))
+- **deps:** Update non-major dependencies ([#90](https://github.com/AntelopeJS/interface-auth/pull/90))
+- **deps:** Update dependency @antelopejs/core to v1.24.12 ([#95](https://github.com/AntelopeJS/interface-auth/pull/95))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#97](https://github.com/AntelopeJS/interface-auth/pull/97))
+- **deps:** Update non-major dependencies ([#98](https://github.com/AntelopeJS/interface-auth/pull/98))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.18 ([#94](https://github.com/AntelopeJS/interface-auth/pull/94))
+- **deps:** Update dependency @types/chai to v5 ([#102](https://github.com/AntelopeJS/interface-auth/pull/102))
+- **deps:** Update antelopejs packages ([#101](https://github.com/AntelopeJS/interface-auth/pull/101))
+- **deps:** Update dependency @antelopejs/core to v1.25.2 ([#103](https://github.com/AntelopeJS/interface-auth/pull/103))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#104](https://github.com/AntelopeJS/interface-auth/pull/104))
+- **deps:** Update antelopejs packages ([#106](https://github.com/AntelopeJS/interface-auth/pull/106))
+- **deps:** Update antelopejs tooling configs ([#108](https://github.com/AntelopeJS/interface-auth/pull/108))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.23 ([#114](https://github.com/AntelopeJS/interface-auth/pull/114))
+- **deps:** Update antelopejs packages ([#113](https://github.com/AntelopeJS/interface-auth/pull/113))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#117](https://github.com/AntelopeJS/interface-auth/pull/117))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#122](https://github.com/AntelopeJS/interface-auth/pull/122))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.7 ([#121](https://github.com/AntelopeJS/interface-auth/pull/121))
+- **deps:** Dms, dms-frontend and api ready to release together on… ([#126](https://github.com/AntelopeJS/interface-auth/pull/126))
+
+### ✅ Tests
+
+- Use a longer auth-jwt secret in the test project ([#116](https://github.com/AntelopeJS/interface-auth/pull/116))
+
+### 🤖 CI
+
+- Re-sync the AntelopeJS pack for the release app ([#75](https://github.com/AntelopeJS/interface-auth/pull/75))
+- Adopt the shared module lock refresh and checks ([#76](https://github.com/AntelopeJS/interface-auth/pull/76))
+- Stop forwarding the retired RELEASE_GITHUB_TOKEN ([#78](https://github.com/AntelopeJS/interface-auth/pull/78))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.2.2
 
 [compare changes](https://github.com/AntelopeJS/interface-auth/compare/v0.2.1...v0.2.2)
