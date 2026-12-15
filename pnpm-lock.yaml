@@ -12,8 +12,8 @@ importers:
   .:
     devDependencies:
       '@antelopejs/auth-jwt':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.3.0
+        version: 1.3.1
       '@antelopejs/core':
         specifier: ~1.26.0
         version: 1.26.1(mocha@12.0.3)
@@ -74,8 +74,8 @@ importers:
 
 packages:
 
-  '@antelopejs/auth-jwt@1.2.0':
-    resolution: {integrity: sha512-T1jtvEQw+mVajdBkR+eDbRMGvIpi0J6YEcyjHq7GdE6U6/I480jeLqjSg60XSsCkd9DUplvmyk71nHFIRznQWw==}
+  '@antelopejs/auth-jwt@1.3.1':
+    resolution: {integrity: sha512-Hq0k/EPyO3JjtTssR9ga37iuUx+plCJ1UxwFlKLv/h2sjOQgD6XpQthutS1KTlKUeLI4CTEJdGw3sGLGUFocnQ==}
 
   '@antelopejs/core@1.26.1':
     resolution: {integrity: sha512-zCAE2gn2yT6lz9CJen0GX0bfrePWBpHh41AMFpRfpsheP1DSqRtp+EVyOchB+R97tKGUerFELYeBxlojO9nC9w==}
@@ -86,11 +86,6 @@ packages:
     peerDependenciesMeta:
       mocha:
         optional: true
-
-  '@antelopejs/interface-api@0.3.6':
-    resolution: {integrity: sha512-vl9aGJq7QeWrpHlr//WicyAe9DZ2c0wLoUuQlEQn9rO/odu8+UsrtWNdAJmcgv0cBwtpNgRTsHsOO7vSgIbwAQ==}
-    peerDependencies:
-      '@antelopejs/interface-core': ~0.5.1
 
   '@antelopejs/interface-api@0.4.0':
     resolution: {integrity: sha512-bjUzzGUuyMhRF8T0MDllVz3E4lREVvcxJxaICJWSUbPGOIGn+eb/OJZryUcVcgyEigq8/s+whXhZM1fMMzMzOA==}
@@ -2455,9 +2450,9 @@ packages:
 
 snapshots:
 
-  '@antelopejs/auth-jwt@1.2.0':
+  '@antelopejs/auth-jwt@1.3.1':
     dependencies:
-      '@antelopejs/interface-api': 0.3.6(@antelopejs/interface-core@0.5.5)
+      '@antelopejs/interface-api': 0.4.0(@antelopejs/interface-core@0.5.5)
       '@antelopejs/interface-auth': 'link:'
       '@antelopejs/interface-core': 0.5.5
       chai: 4.5.0
@@ -2480,10 +2475,6 @@ snapshots:
       yaml: 2.9.1
     optionalDependencies:
       mocha: 12.0.3
-
-  '@antelopejs/interface-api@0.3.6(@antelopejs/interface-core@0.5.5)':
-    dependencies:
-      '@antelopejs/interface-core': 0.5.5
 
   '@antelopejs/interface-api@0.4.0(@antelopejs/interface-core@0.5.5)':
     dependencies:
