@@ -82,7 +82,13 @@ ImplementInterface(internal, {
 });
 ```
 
-Declare `"antelopeJs": { "implements": ["@antelopejs/interface-auth"] }` in the provider's package.json.
+Declare `"antelopeJs": { "implements": ["@antelopejs/interface-auth"] }` in the provider's package.json. `ajs module test` then runs this package's conformance suite against the provider; add `chai` 4 to its devDependencies.
+
+A provider may refuse to sign, for example when an identity provider holds the private key. It still implements `Sign`, as a function that rejects with an error saying where tokens come from. The suite signs its tokens with `SignRaw`, so such a provider supplies its own in the `setup` of its test project:
+
+- `ANTELOPE_AUTH_TEST_TOKEN`: a token it accepts.
+- `ANTELOPE_AUTH_TEST_TOKEN_EXPIRED`: a token it refuses only because it expired.
+- `ANTELOPE_AUTH_TEST_CLAIMS`: a JSON object of claims the accepted token carries.
 
 ## Gotchas
 
@@ -92,8 +98,9 @@ Declare `"antelopeJs": { "implements": ["@antelopejs/interface-auth"] }` in the 
 - `@Authentication(validator?)` accepts an optional validator at the use site; it overrides any validator configured in `CreateAuthDecorator`.
 - Decorators from `CreateAuthDecorator` (including `Authentication`) apply to parameters, properties, and whole classes (class-level registers a provider for the controller) — NOT to methods; decorating a method silently registers nothing and can break other parameter decorators on that handler.
 - `expiresIn` / `notBefore` (SignOptions) and `maxAge` (VerifyOptions) accept a number of seconds or a timespan string such as `"1h"`.
+- `SignRaw` and `SignServerResponse` reject when the loaded provider only verifies tokens. Get the token from its issuer instead.
 - Rejection is exception-based: a failed verification or validator throws, it does not return `undefined`.
 
 ## Deeper reference
 
-See this package's `docs/` chapters — Introduction, Authentication Basics, Token Handling, Parameter Decoration — and the shipped `dist/index.d.ts` for full TSDoc signatures. Do not duplicate them here.
+See this package's `docs/` chapters — Introduction, Authentication Basics, Token Handling, Parameter Decoration, Implement a Provider — and the shipped `dist/index.d.ts` for full TSDoc signatures. Do not duplicate them here.
