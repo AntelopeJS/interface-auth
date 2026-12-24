@@ -74,6 +74,7 @@ The `Session` annotation describes the payload the application expects. It does 
 - [Authentication](./docs/2.authentication.md)
 - [Token handling](./docs/3.token-handling.md)
 - [Parameter decoration](./docs/4.parameter-decoration.md)
+- [Implement a provider](./docs/5.implementing-a-provider.md)
 
 ## Compatibility
 

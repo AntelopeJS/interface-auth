@@ -466,7 +466,7 @@ export function ValidateRaw(
  *
  * @param data - The data to sign
  * @param options - Options for signing
- * @returns The signed data token
+ * @returns The signed data token. Rejects when the provider only verifies tokens.
  *
  * @example
  * ```typescript
@@ -489,7 +489,8 @@ export function SignRaw(
  * @param data - Data to sign and attach
  * @param signOptions - Options for signing the data
  * @param cookieOptions - Options for the cookie
- * @returns A promise that resolves when the cookie has been set
+ * @returns A promise that resolves when the cookie has been set. Rejects, with the
+ * response unchanged, when the provider only verifies tokens.
  *
  * @example
  * ```typescript
