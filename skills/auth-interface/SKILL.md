@@ -20,6 +20,7 @@ All symbols come from the package root (the exports map exposes no other code su
 import {
   Authentication,
   CreateAuthDecorator,
+  PublicRoute,
   SignRaw,
   ValidateRaw,
   SignServerResponse,
@@ -67,6 +68,8 @@ class LibrarianController extends Controller("/librarians") {
 Custom pipelines use `CreateAuthDecorator({ source?, authenticator?, authenticatorOptions?, validator? })`; the callbacks run as `source(req, res)` → `authenticator(data, authenticatorOptions)` → `validator(data)` → injected parameter. Without an `authenticator` the validator receives an `AuthClaims`; with one it receives what the authenticator returns.
 
 `ValidateRaw` has no type parameter: it returns `AuthClaims` (`string | JsonObject`). To read fields, parse the claims once, in a custom `authenticator` (`async (token, options) => parseSession(await ValidateRaw(token, options))`) or at the call site.
+
+Mark a route that answers signed-out callers on purpose, such as a webhook, a health check or data for a public website, with `@PublicRoute("why it is public")` on the method. `ajs doctor` reports every route that has neither a guard nor this marker, and an empty reason. The marker protects nothing: ask the user before you choose it over a guard. On a controller class it also marks the routes added later.
 
 ## Providing
 

@@ -1,11 +1,16 @@
 import { InterfaceFunction } from "@antelopejs/interface-core";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { SetParameterProvider } from "@antelopejs/interface-api";
+import {
+  type ParameterProvider,
+  SetParameterProvider,
+} from "@antelopejs/interface-api";
 import {
   type Class,
   type DecoratorTarget,
   MakeParameterAndPropertyAndClassDecorator,
 } from "@antelopejs/interface-core/decorators";
+
+export * from "./public-route";
 
 const AuthHeaderName = "x-antelopejs-auth";
 const AuthCookieName = "ANTELOPEJS_AUTH";
@@ -367,6 +372,23 @@ function classPrototype(target: Class | DecoratorTarget): DecoratorTarget {
   return prototype;
 }
 
+const authProviders = new WeakSet<ParameterProvider>();
+
+/**
+ * Whether a decorator built with {@link CreateAuthDecorator}, such as
+ * {@link Authentication}, set this parameter provider. `ajs doctor` reads it
+ * to count any error the provider throws as a refusal: an authenticator may
+ * throw a plain `Error`, which carries no 401 or 403 status.
+ *
+ * @param provider - A provider of a registered route's parameters or properties
+ * @returns `false` for any other provider, one set with `SetParameterProvider` included
+ */
+export function IsAuthProvider(
+  provider: ParameterProvider | undefined,
+): boolean {
+  return provider !== undefined && authProviders.has(provider);
+}
+
 function buildAuthDecorator<T, R>(
   callbacks: ResolvedAuthDecoratorCallbacks<T, R>,
 ) {
@@ -374,6 +396,7 @@ function buildAuthDecorator<T, R>(
     (target, key, index, validator?: AuthValidator<T, R>) => {
       const authValidator = validator ?? callbacks.validator;
       const provider = createAuthParameterProvider(callbacks, authValidator);
+      authProviders.add(provider);
 
       if (key === undefined) {
         SetParameterProvider(
