@@ -16,7 +16,7 @@ importers:
         version: 1.3.1
       '@antelopejs/core':
         specifier: ~1.26.0
-        version: 1.26.2(mocha@12.0.3)
+        version: 1.26.3(mocha@12.0.3)
       '@antelopejs/interface-api':
         specifier: ~0.4.0
         version: 0.4.0(@antelopejs/interface-core@0.5.5)
@@ -25,7 +25,7 @@ importers:
         version: 0.5.5
       '@antelopejs/tooling-configs':
         specifier: ~0.12.0
-        version: 0.12.0(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.48.0)(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.0.2009))
+        version: 0.12.2(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.48.0)(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.0.2009))
       '@types/chai':
         specifier: ^5.0.0
         version: 5.2.3
@@ -77,8 +77,8 @@ packages:
   '@antelopejs/auth-jwt@1.3.1':
     resolution: {integrity: sha512-Hq0k/EPyO3JjtTssR9ga37iuUx+plCJ1UxwFlKLv/h2sjOQgD6XpQthutS1KTlKUeLI4CTEJdGw3sGLGUFocnQ==}
 
-  '@antelopejs/core@1.26.2':
-    resolution: {integrity: sha512-sabs2avYJCFZ4UJswpHdBL3KAN/ZTd+Jdt+B83tEAfbf6uICephjooDz9/DlQoid9SH0Gi6KeVL27QfPcd7VSQ==}
+  '@antelopejs/core@1.26.3':
+    resolution: {integrity: sha512-ZOztrO6xJEKMLn+BeaDHOkp2zZ0U3gFuKzSYDLot6nPkoqpuneVqVzVzCXt0kMQk0cGtroPOe8n9NoMTXwkjMg==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -95,8 +95,8 @@ packages:
   '@antelopejs/interface-core@0.5.5':
     resolution: {integrity: sha512-khzVzBLunqGrLZh9A76NEq5kkUKcCbdvvknd8n2aBuTCaoYOLmUCAOegEchUHom705Fpq+I77WAI6wuJLBbDFg==}
 
-  '@antelopejs/tooling-configs@0.12.0':
-    resolution: {integrity: sha512-RTQrIKdVWrfjs6myur84/YIl3vWlWTfko3zhgH2N4PSH3flSCo6b5vT5VyLUBhDzv9/bP7sKkLOdA1+dwc/fDw==}
+  '@antelopejs/tooling-configs@0.12.2':
+    resolution: {integrity: sha512-CutgzDAAFqZZF/5TgdActYSPyui4GY3VzHodPvooaTOHfowL5573mR1Ok4NXF6J3hZc2e92iP1ppDDY1kw8Wew==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -2310,8 +2310,8 @@ packages:
     engines: {node: '>=10'}
     deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
-  tar@8.1.12:
-    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
+  tar@8.2.0:
+    resolution: {integrity: sha512-vxGfN5kBxjZVoLlDE+kbbPdhK1rwJNuY4mnltxJwXEaaxm4lxL6NfAmPdZtfPfSFnzfx61PRypIhthZrjI+U8g==}
     engines: {node: '>=22'}
 
   tinyexec@0.3.2:
@@ -2469,7 +2469,7 @@ snapshots:
       chai: 4.5.0
       jsonwebtoken: 9.0.3
 
-  '@antelopejs/core@1.26.2(mocha@12.0.3)':
+  '@antelopejs/core@1.26.3(mocha@12.0.3)':
     dependencies:
       '@antelopejs/interface-core': 0.5.5
       '@clack/prompts': 1.9.0
@@ -2481,7 +2481,7 @@ snapshots:
       proper-lockfile: 4.1.2
       reflect-metadata: 0.2.2
       semver: 7.8.6
-      tar: 8.1.12
+      tar: 8.2.0
       typescript: 5.9.3
       yaml: 2.9.1
     optionalDependencies:
@@ -2495,7 +2495,7 @@ snapshots:
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@antelopejs/tooling-configs@0.12.0(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.48.0)(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.0.2009))':
+  '@antelopejs/tooling-configs@0.12.2(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.48.0)(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.0.2009))':
     dependencies:
       '@oxlint/plugins': 1.98.0
       dts-bundle-generator: 9.5.1
@@ -4521,7 +4521,7 @@ snapshots:
       mkdirp: 1.0.4
       yallist: 4.0.0
 
-  tar@8.1.12: {}
+  tar@8.2.0: {}
 
   tinyexec@0.3.2: {}
 
