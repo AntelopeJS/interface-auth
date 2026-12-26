@@ -1,6 +1,6 @@
 # interface-auth
 
-The AntelopeJS interface for token authentication, published as `@antelopejs/interface-auth`. The whole contract lives in `src/index.ts`; implementations such as `@antelopejs/auth-jwt` live in their own repositories.
+The AntelopeJS interface for token authentication, published as `@antelopejs/interface-auth`. The contract lives in `src/index.ts`, and the `@PublicRoute` marker it re-exports in `src/public-route.ts`; implementations such as `@antelopejs/auth-jwt` live in their own repositories.
 
 ## Versioning
 

@@ -20,6 +20,7 @@ The AntelopeJS contract for token authentication: sign and verify tokens, and in
 - `SignServerResponse` signs a payload and attaches the token to a response as a cookie.
 - `@Authentication()` reads the token from the `x-antelopejs-auth` header, or from the `ANTELOPEJS_AUTH` cookie when the header is absent. It verifies the token and injects the payload into a handler parameter.
 - `CreateAuthDecorator` builds your own decorator with a custom source, verifier, and validator.
+- `@PublicRoute(reason)` says that a route is public on purpose, so `ajs doctor` does not report it.
 
 ## Implementations
 
