@@ -101,7 +101,7 @@ describe("Auth helpers built from this repository", () => {
     expect(setCookieHeader).to.not.match(/httpOnly=true/);
   });
 
-  it("SignServerResponse serializes cookie attributes literally and omits false ones", async () => {
+  it("SignServerResponse writes attributes a browser reads and omits false ones", async () => {
     const bare = newResponse();
     const attributed = newResponse();
 
@@ -111,13 +111,14 @@ describe("Auth helpers built from this repository", () => {
       maxAge: 60,
       secure: true,
       httpOnly: false,
+      expires: new Date("2032-01-02T03:04:05Z"),
     });
 
     expect(bare.getHeader("set-cookie")).to.equal(
       `ANTELOPEJS_AUTH=${signedToken}`,
     );
     expect(attributed.getHeader("set-cookie")).to.equal(
-      `ANTELOPEJS_AUTH=${signedToken}; path=/; maxAge=60; secure`,
+      `ANTELOPEJS_AUTH=${signedToken}; path=/; Max-Age=60; secure; expires=Fri, 02 Jan 2032 03:04:05 GMT`,
     );
   });
 

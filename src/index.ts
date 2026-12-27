@@ -97,13 +97,14 @@ export type AuthValidator<T = AuthClaims, R = unknown> = (
 /**
  * HTTP Cookie options for controlling how authentication cookies are set.
  *
- * Keys are serialized literally. False and undefined values are omitted;
- * true values become standalone directives, and other values use String(value).
+ * `maxAge` is written as `Max-Age`, other keys literally. False and undefined
+ * values are omitted; true values become standalone directives, a Date is written
+ * as an HTTP date, and other values use String(value).
  * No attributes are supplied by default.
  *
- * @property maxAge - Serialized as maxAge, not the standard Max-Age attribute
+ * @property maxAge - Lifetime of the cookie in seconds
  * @property signed - Serialized as a directive; does not add a cookie signature
- * @property expires - Serialized with String(date), not an HTTP-date formatter
+ * @property expires - Date when the browser discards the cookie
  * @property httpOnly - Whether the cookie is only accessible via HTTP(S) and not client JavaScript
  * @property path - URL path for which the cookie is valid
  * @property domain - Domain for which the cookie is valid
@@ -296,6 +297,15 @@ function readCookieToken(req: IncomingMessage): string | undefined {
   return cookieMatch?.[1];
 }
 
+function serializeCookieAttribute([key, value]: [string, unknown]): string {
+  const name = key === "maxAge" ? "Max-Age" : key;
+  if (value === true) {
+    return name;
+  }
+
+  return `${name}=${value instanceof Date ? value.toUTCString() : String(value)}`;
+}
+
 function serializeCookieOptions(cookieOptions?: CookieOptions): string {
   if (!cookieOptions) {
     return EmptyString;
@@ -308,9 +318,7 @@ function serializeCookieOptions(cookieOptions?: CookieOptions): string {
     return EmptyString;
   }
 
-  return entries
-    .map(([key, value]) => (value === true ? key : `${key}=${String(value)}`))
-    .join(CookieOptionSeparator);
+  return entries.map(serializeCookieAttribute).join(CookieOptionSeparator);
 }
 
 function createSetCookieHeader(
