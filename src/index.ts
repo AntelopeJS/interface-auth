@@ -470,7 +470,7 @@ export function ValidateRaw(
  *
  * @example
  * ```typescript
- * const token = SignRaw({ userId: 123, role: 'admin' }, { expiresIn: '24h' });
+ * const token = await SignRaw({ userId: 123, role: 'admin' }, { expiresIn: '24h' });
  * ```
  */
 export function SignRaw(
