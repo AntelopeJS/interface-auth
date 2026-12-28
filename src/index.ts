@@ -10,6 +10,8 @@ import {
 const AuthHeaderName = "x-antelopejs-auth";
 const AuthCookieName = "ANTELOPEJS_AUTH";
 const EmptyString = "";
+const MethodTargetError =
+  "An auth decorator does not apply to a method or an accessor. Apply it to the class, or to a parameter of the method.";
 const CookieOptionSeparator = "; ";
 const ClassParameterProviderSymbolDescription = "authentication-class-provider";
 
@@ -293,7 +295,7 @@ function readCookieToken(req: IncomingMessage): string | undefined {
     return undefined;
   }
 
-  const cookieMatch = ` ${cookieHeader}`.match(/ ANTELOPEJS_AUTH=([^;]*)/);
+  const cookieMatch = cookieHeader.match(/(?:^|;) *ANTELOPEJS_AUTH=([^;]*)/);
   return cookieMatch?.[1];
 }
 
@@ -365,6 +367,11 @@ function isDecoratorTarget(value: unknown): value is DecoratorTarget {
   );
 }
 
+/** A method or accessor decorator receives a descriptor where a parameter decorator receives an index. */
+function isMemberDescriptor(value: unknown): value is PropertyDescriptor {
+  return typeof value === "object" && value !== null;
+}
+
 /** The prototype of the class a class decorator receives, where its handlers' parameters live. */
 function classPrototype(target: Class | DecoratorTarget): DecoratorTarget {
   const prototype: unknown =
@@ -380,6 +387,10 @@ function buildAuthDecorator<T, R>(
 ) {
   return MakeParameterAndPropertyAndClassDecorator(
     (target, key, index, validator?: AuthValidator<T, R>) => {
+      if (isMemberDescriptor(index)) {
+        throw new TypeError(MethodTargetError);
+      }
+
       const authValidator = validator ?? callbacks.validator;
       const provider = createAuthParameterProvider(callbacks, authValidator);
 
@@ -595,7 +606,8 @@ export function CreateAuthDecorator<T, R>(
  * Reads the raw token from x-antelopejs-auth, falling back to ANTELOPEJS_AUTH
  * only when the header is absent. Does not read Authorization or strip Bearer.
  * This decorator can be applied to parameters, properties, or classes to
- * require authentication.
+ * require authentication. Applying it to a method or an accessor throws a
+ * `TypeError` when the class is defined.
  *
  * @param validator - Optional custom validation callback
  * @returns The authenticated user data
