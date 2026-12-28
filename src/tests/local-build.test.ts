@@ -204,3 +204,20 @@ describe("Auth helpers built from this repository", () => {
     expect(receivers).to.deep.equal([undefined, undefined, undefined]);
   });
 });
+
+describe("Session cookie built from this repository", () => {
+  it("defaultSource ignores the cookie name inside another cookie's value", () => {
+    const response = newResponse();
+    const planted = "theme=dark ANTELOPEJS_AUTH=planted";
+
+    expect(
+      internal.defaultSource(
+        requestWith({ cookie: `${planted}; ANTELOPEJS_AUTH=own` }),
+        response,
+      ),
+    ).to.equal("own");
+    expect(
+      internal.defaultSource(requestWith({ cookie: planted }), response),
+    ).to.equal(undefined);
+  });
+});
