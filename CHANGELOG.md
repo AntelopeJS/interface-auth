@@ -1,5 +1,59 @@
 # Changelog
 
+## v0.4.0
+
+[compare changes](https://github.com/AntelopeJS/interface-auth/compare/v0.3.0...v0.4.0)
+
+### 🚀 Enhancements
+
+- **tests:** SQL and cloud providers ([#144](https://github.com/AntelopeJS/interface-auth/pull/144))
+
+### 🩹 Fixes
+
+- Write the auth cookie lifetime as Max-Age and an HTTP date ([#152](https://github.com/AntelopeJS/interface-auth/pull/152))
+- Refuse auth decorators on methods and accessors ([#154](https://github.com/AntelopeJS/interface-auth/pull/154))
+
+### 📖 Documentation
+
+- Correct the SignRaw example, release branches and test install notes ([#151](https://github.com/AntelopeJS/interface-auth/pull/151))
+
+### 📦 Build
+
+- **deps:** Update the AntelopeJS module locks ([#129](https://github.com/AntelopeJS/interface-auth/pull/129))
+- **deps:** Update the AntelopeJS module locks ([#131](https://github.com/AntelopeJS/interface-auth/pull/131))
+- **deps:** Update the AntelopeJS module locks ([#132](https://github.com/AntelopeJS/interface-auth/pull/132))
+- **deps:** Update the AntelopeJS module locks ([#133](https://github.com/AntelopeJS/interface-auth/pull/133))
+- **deps:** Update the AntelopeJS module locks ([#134](https://github.com/AntelopeJS/interface-auth/pull/134))
+- **deps:** Update the AntelopeJS module locks ([#136](https://github.com/AntelopeJS/interface-auth/pull/136))
+- **deps:** Update the AntelopeJS module locks ([#137](https://github.com/AntelopeJS/interface-auth/pull/137))
+- **deps:** Update the AntelopeJS module locks ([#139](https://github.com/AntelopeJS/interface-auth/pull/139))
+- **deps:** Update the AntelopeJS module locks ([#142](https://github.com/AntelopeJS/interface-auth/pull/142))
+- **deps:** Update the AntelopeJS module locks ([#143](https://github.com/AntelopeJS/interface-auth/pull/143))
+- **deps:** Update the AntelopeJS module locks ([#147](https://github.com/AntelopeJS/interface-auth/pull/147))
+- **deps:** Update the AntelopeJS module locks ([#148](https://github.com/AntelopeJS/interface-auth/pull/148))
+- **deps:** Update the AntelopeJS module locks ([#150](https://github.com/AntelopeJS/interface-auth/pull/150))
+- **deps:** Update the AntelopeJS module locks ([#153](https://github.com/AntelopeJS/interface-auth/pull/153))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.9 ([#127](https://github.com/AntelopeJS/interface-auth/pull/127))
+- **deps:** Update dependency @types/node to ^22.20.8 ([#128](https://github.com/AntelopeJS/interface-auth/pull/128))
+- **deps:** Update antelopejs packages ([#130](https://github.com/AntelopeJS/interface-auth/pull/130))
+- **deps:** Update dependency @antelopejs/api to v1.8.1 ([#135](https://github.com/AntelopeJS/interface-auth/pull/135))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.13 ([#138](https://github.com/AntelopeJS/interface-auth/pull/138))
+- **deps:** Update antelopejs packages ([#141](https://github.com/AntelopeJS/interface-auth/pull/141))
+- **deps:** Update antelopejs packages ([#146](https://github.com/AntelopeJS/interface-auth/pull/146))
+- **deps:** Update antelopejs packages ([#149](https://github.com/AntelopeJS/interface-auth/pull/149))
+
+#### ⚠️ Breaking Changes
+
+- Write the auth cookie lifetime as Max-Age and an HTTP date ([#152](https://github.com/AntelopeJS/interface-auth/pull/152))
+- Refuse auth decorators on methods and accessors ([#154](https://github.com/AntelopeJS/interface-auth/pull/154))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.3.0
 
 [compare changes](https://github.com/AntelopeJS/interface-auth/compare/v0.2.2...v0.3.0)
