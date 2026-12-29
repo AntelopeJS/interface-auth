@@ -84,23 +84,6 @@ describe("Auth helpers built from this repository", () => {
 
   beforeEach(resetProviderState);
 
-  it("set-cookie uses standalone boolean directives", async () => {
-    const response = newResponse();
-
-    await SignServerResponse(
-      response,
-      { userId: "user-7" },
-      { expiresIn: "1h" },
-      { httpOnly: true },
-    );
-
-    const setCookieHeader = response.getHeader("set-cookie");
-    expect(setCookieHeader).to.be.a("string");
-    expect(setCookieHeader).to.match(/^ANTELOPEJS_AUTH=/);
-    expect(setCookieHeader).to.match(/httpOnly/);
-    expect(setCookieHeader).to.not.match(/httpOnly=true/);
-  });
-
   it("SignServerResponse writes attributes a browser reads and omits false ones", async () => {
     const bare = newResponse();
     const attributed = newResponse();

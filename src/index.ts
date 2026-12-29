@@ -1,6 +1,9 @@
 import { InterfaceFunction } from "@antelopejs/interface-core";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { SetParameterProvider } from "@antelopejs/interface-api";
+import {
+  type RequestContext,
+  SetParameterProvider,
+} from "@antelopejs/interface-api";
 import {
   type Class,
   type DecoratorTarget,
@@ -9,11 +12,8 @@ import {
 
 const AuthHeaderName = "x-antelopejs-auth";
 const AuthCookieName = "ANTELOPEJS_AUTH";
-const EmptyString = "";
 const MethodTargetError =
   "An auth decorator does not apply to a method or an accessor. Apply it to the class, or to a parameter of the method.";
-const CookieOptionSeparator = "; ";
-const ClassParameterProviderSymbolDescription = "authentication-class-provider";
 
 /**
  * A value JSON can represent: a string, number, boolean, `null`, an array of
@@ -47,8 +47,6 @@ export type AuthClaims = string | JsonObject;
 /**
  * Function type that extracts authentication data from HTTP request.
  *
- * @param req - The incoming HTTP request
- * @param res - The server response object
  * @returns The authentication token string or undefined if not found
  *
  * @example
@@ -63,11 +61,6 @@ export type AuthSource = (
 /**
  * Function type that verifies authentication data and returns parsed content.
  *
- * @template T - The type of the verified data
- * @param data - The authentication data to verify
- * @param options - Optional verification parameters
- * @returns The verified data or a Promise resolving to the verified data
- *
  * @example
  * ```typescript
  * const sessionVerifier: AuthVerifier<UserProfile> = async (token, options) =>
@@ -80,11 +73,6 @@ export type AuthVerifier<T = AuthClaims> = (
 ) => Promise<T> | T;
 /**
  * Function type that performs additional validation on verified authentication data.
- *
- * @template T - The type of input data to validate
- * @template R - The type of the validation result
- * @param data - The verified data to validate
- * @returns The validation result or a Promise resolving to the validation result
  *
  * @example
  * ```typescript
@@ -177,9 +165,6 @@ export type TimeSpan =
 /**
  * Options for signing authentication tokens.
  *
- * @property expiresIn - Duration until the token expires, as seconds or timespan string (e.g. '1h', '2d')
- * @property notBefore - Duration before which the token is not valid, as seconds or timespan string
- *
  * @example
  * ```typescript
  * const tokenOptions: SignOptions = {
@@ -202,10 +187,6 @@ export interface SignOptions {
 
 /**
  * Options for verifying authentication tokens.
- *
- * @property ignoreExpiration - If true, expired tokens will still be considered valid
- * @property ignoreNotBefore - If true, tokens that are not yet valid will still be considered valid
- * @property maxAge - Maximum age of the token, as seconds or timespan string
  *
  * @example
  * ```typescript
@@ -244,14 +225,6 @@ type SignInterfaceHandler = (
   data: AuthPayload,
   options?: SignOptions,
 ) => Promise<string>;
-type AuthParameterProvider<T, R> = (
-  context: AuthenticationContext,
-) => Promise<T | R>;
-
-interface AuthenticationContext {
-  rawRequest: IncomingMessage;
-  rawResponse: ServerResponse;
-}
 
 interface AuthDecoratorOptions<T, R> {
   source?: AuthSource;
@@ -308,31 +281,14 @@ function serializeCookieAttribute([key, value]: [string, unknown]): string {
   return `${name}=${value instanceof Date ? value.toUTCString() : String(value)}`;
 }
 
-function serializeCookieOptions(cookieOptions?: CookieOptions): string {
-  if (!cookieOptions) {
-    return EmptyString;
-  }
-
-  const entries = Object.entries(cookieOptions).filter(
-    ([, value]) => value !== undefined && value !== false,
-  );
-  if (entries.length === 0) {
-    return EmptyString;
-  }
-
-  return entries.map(serializeCookieAttribute).join(CookieOptionSeparator);
-}
-
 function createSetCookieHeader(
   token: string,
   cookieOptions?: CookieOptions,
 ): string {
-  const serializedCookieOptions = serializeCookieOptions(cookieOptions);
-  if (!serializedCookieOptions) {
-    return `${AuthCookieName}=${token}`;
-  }
-
-  return `${AuthCookieName}=${token}; ${serializedCookieOptions}`;
+  const attributes = Object.entries(cookieOptions ?? {})
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(serializeCookieAttribute);
+  return [`${AuthCookieName}=${token}`, ...attributes].join("; ");
 }
 
 function resolveAuthDecoratorCallbacks<T, R>(
@@ -345,17 +301,6 @@ function resolveAuthDecoratorCallbacks<T, R>(
     authenticatorOptions: options.authenticatorOptions ?? {},
     validator: options.validator,
   };
-}
-
-function createAuthParameterProvider<T, R>(
-  callbacks: ResolvedAuthDecoratorCallbacks<T, R>,
-  validator?: AuthValidator<T, R>,
-): AuthParameterProvider<T, R> {
-  return (context: AuthenticationContext) =>
-    internal.CheckAuthentication(context.rawRequest, context.rawResponse, {
-      ...callbacks,
-      validator,
-    });
 }
 
 function isDecoratorTarget(value: unknown): value is DecoratorTarget {
@@ -392,12 +337,16 @@ function buildAuthDecorator<T, R>(
       }
 
       const authValidator = validator ?? callbacks.validator;
-      const provider = createAuthParameterProvider(callbacks, authValidator);
+      const provider = (context: RequestContext) =>
+        internal.CheckAuthentication(context.rawRequest, context.rawResponse, {
+          ...callbacks,
+          validator: authValidator,
+        });
 
       if (key === undefined) {
         SetParameterProvider(
           classPrototype(target),
-          Symbol(ClassParameterProviderSymbolDescription),
+          Symbol("authentication-class-provider"),
           undefined,
           provider,
         );
@@ -425,17 +374,8 @@ export namespace internal {
     return readAuthHeader(req) ?? readCookieToken(req);
   }
 
-  export const defaultAuthenticator: AuthVerifier = ValidateRaw;
-
   /**
    * Verifies the signature of signed data attached to the HTTP request and returns the data contained therein.
-   *
-   * @template T - The type of data after verification
-   * @template R - The type of data after validation
-   * @param req - HTTP Request
-   * @param res - HTTP Response
-   * @param callbacks - The source, the authenticator with its options, and the optional validator, all already resolved
-   * @returns The authenticated and validated data
    */
   export async function CheckAuthentication<T = AuthClaims, R = unknown>(
     req: IncomingMessage,
@@ -462,10 +402,6 @@ export namespace internal {
  * The result is the signed string or JSON object ({@link AuthClaims}). Its shape is
  * not checked: parse it into the type you expect before relying on a field.
  *
- * @param token - The signed data token to verify
- * @param options - Options for verification
- * @returns A promise resolving to the verified data
- *
  * @example
  * ```typescript
  * const claims = await ValidateRaw(authToken, { maxAge: '1h' });
@@ -483,8 +419,6 @@ export function ValidateRaw(
 /**
  * Signs some data to create an authentication token.
  *
- * @param data - The data to sign
- * @param options - Options for signing
  * @returns The signed data token. Rejects when the provider only verifies tokens.
  *
  * @example
@@ -504,10 +438,6 @@ export function SignRaw(
  * Replaces the Set-Cookie header with ANTELOPEJS_AUTH and the supplied attributes.
  * Does not send or end the response. See {@link CookieOptions} for serialization limits.
  *
- * @param res - HTTP Response object to set the cookie on
- * @param data - Data to sign and attach
- * @param signOptions - Options for signing the data
- * @param cookieOptions - Options for the cookie
  * @returns A promise that resolves when the cookie has been set. Rejects, with the
  * response unchanged, when the provider only verifies tokens.
  *
@@ -608,9 +538,6 @@ export function CreateAuthDecorator<T, R>(
  * This decorator can be applied to parameters, properties, or classes to
  * require authentication. Applying it to a method or an accessor throws a
  * `TypeError` when the class is defined.
- *
- * @param validator - Optional custom validation callback
- * @returns The authenticated user data
  *
  * @example
  * ```typescript

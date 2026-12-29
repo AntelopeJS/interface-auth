@@ -12,8 +12,6 @@
 
 </div>
 
-The AntelopeJS contract for token authentication: sign and verify tokens, and inject the verified payload into API handlers with a decorator.
-
 ## What it offers
 
 - `SignRaw` and `ValidateRaw` sign a payload into a token and verify a token back into its payload.
@@ -91,7 +89,7 @@ The module declares these peer dependencies:
 
 ## Contributing
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you open a pull request. The local checks are:
+Read the [contributing guide](https://github.com/AntelopeJS/.github/blob/main/CONTRIBUTING.md) before you open a pull request. The local checks are:
 
 ```bash
 pnpm install
