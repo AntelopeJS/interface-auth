@@ -2,29 +2,10 @@ import { expect } from "chai";
 import { HTTPResult } from "@antelopejs/interface-api";
 import { SignRaw, ValidateRaw } from "..";
 
-interface TestUser {
-  id: string;
-  name: string;
-  email: string;
-  password: string;
-}
-
-interface TestUsers {
-  default: Omit<TestUser, "id">;
-  alternate: Omit<TestUser, "id">;
-}
-
-const testUsers: TestUsers = {
-  default: {
-    name: "Bob",
-    email: "bob@email.com",
-    password: "very-secure-qwerty123",
-  },
-  alternate: {
-    name: "Alice",
-    email: "alice@email.com",
-    password: "very-secure-qwerty123",
-  },
+const defaultTestUser = {
+  name: "Bob",
+  email: "bob@email.com",
+  password: "very-secure-qwerty123",
 };
 
 const SUPPLIED_TOKEN = process.env.ANTELOPE_AUTH_TEST_TOKEN;
@@ -39,13 +20,13 @@ interface TokenSource {
 }
 
 const signedTokens: TokenSource = {
-  valid: () => SignRaw(testUsers.default, { expiresIn: "1h" }),
+  valid: () => SignRaw(defaultTestUser, { expiresIn: "1h" }),
   expired: async () => {
-    const token = await SignRaw(testUsers.default, { expiresIn: "1ms" });
+    const token = await SignRaw(defaultTestUser, { expiresIn: "1ms" });
     await new Promise((resolve) => setTimeout(resolve, 10));
     return token;
   },
-  claims: () => JSON.stringify(testUsers.default),
+  claims: () => JSON.stringify(defaultTestUser),
 };
 
 function suppliedTokens(token: string): TokenSource {
@@ -116,7 +97,7 @@ if (SUPPLIED_TOKEN) {
     });
 
     it("rejects SignRaw", async () => {
-      const outcome = await SignRaw(testUsers.default).then(
+      const outcome = await SignRaw(defaultTestUser).then(
         () => "signed",
         () => "refused",
       );

@@ -40,7 +40,6 @@
   "scripts": {
     "build": "rimraf dist && tsc --skipLibCheck",
     "format": "oxfmt .",
-    "lint:fix": "oxlint --fix",
     "lint": "oxlint",
     "prepack": "pnpm run build",
     "release": "pnpm run lint && pnpm run typecheck && pnpm run prepack && release-it",
@@ -66,9 +65,7 @@
     "@types/chai": "^5.0.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.8",
-    "@types/semver": "^7.7.1",
     "chai": "^4.5.0",
-    "eslint-plugin-perfectionist": "^5.11.0",
     "knip": "^6.34.0",
     "lefthook": "^2.2.2",
     "oxfmt": "^0.84.0",
@@ -87,11 +84,6 @@
     "node": ">=24"
   },
   "packageManager": "pnpm@10.34.9",
-  "pnpm": {
-    "overrides": {
-      "@antelopejs/auth-jwt>@antelopejs/interface-auth": "link:."
-    }
-  },
   "antelopeJs": {
     "test": "src/antelope.test.ts",
     "skills": [
